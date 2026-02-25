@@ -1,7 +1,7 @@
 {
   "targets": {
     "release": {
-      "outFile": "build/BitcoinActivation.wasm",
+      "outFile": "build/ActivateBitcoin.wasm",
       "textFile": "build/BitcoinActivation.wat",
       "sourceMap": true,
       "debug": false,
