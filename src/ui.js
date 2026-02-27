@@ -135,16 +135,32 @@ export class UIManager {
                     hour: '2-digit',
                     minute: '2-digit'
                 });
+                const txId = tx.txid || '';
+                const sig = tx.signature || '';
+                const displayId = txId 
+                    ? `TX: ${txId.substring(0, 20)}...`
+                    : sig 
+                    ? `SIG: ${sig.substring(0, 20)}...`
+                    : `${this.t('activation')} confirmed`;
+                const explorerUrl = txId && !txId.startsWith('ACT_') && !txId.startsWith('DEMO_')
+                    ? `https://opscan.org/transactions/${txId}?network=op_testnet`
+                    : '';
+                const explorerLink = explorerUrl 
+                    ? `<a href="${explorerUrl}" target="_blank" style="color: #667eea;">🔍 View on Explorer</a>`
+                    : '';
+                const txIndex = transactions.length - transactions.indexOf(tx);
+                
                 return `
                     <div class="transaction-item">
                         <div class="transaction-header">
-                            <span class="transaction-number">${this.t('activation')} #${tx.activationNumber}</span>
+                            <span class="transaction-number">${this.t('activation')} #${tx.activationNumber || txIndex}</span>
                             <span class="transaction-time">${timeStr}</span>
                         </div>
                         <div class="transaction-verified">✅ ${this.t('signature_verified')}</div>
-                        <div class="transaction-signature" title="${tx.signature}">
-                            ${this.t('signature')}: ${tx.signature.substring(0, 40)}...
+                        <div class="transaction-signature" title="${txId || sig}">
+                            ${displayId}
                         </div>
+                        ${explorerLink}
                     </div>
                 `;
             })

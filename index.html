@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activate My Bitcoin 🔥</title>
-    <link rel="icon" type="image/svg+xml" href="/Activation-Bitcoin-/favicon.svg">
-  <script type="module" crossorigin src="/Activation-Bitcoin-/assets/index-CFgwrxTw.js"></script>
-  <link rel="stylesheet" crossorigin href="/Activation-Bitcoin-/assets/index-MyWWt2pD.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles/main.css">
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body>
     <div id="app">
@@ -23,12 +23,12 @@
         </div>
 
         <div class="background-container">
-            <img src="/Activation-Bitcoin-/images/background.png" alt="Background" class="background-image">
+            <img src="/images/background.png" alt="Background" class="background-image">
         </div>
         
         <div class="content-container">
             <header class="header">
-                <img src="/Activation-Bitcoin-/images/logo.png" alt="Bitcoin Logo" class="logo" id="logoRefresh" title="Refresh Page">
+                <img src="/images/logo.png" alt="Bitcoin Logo" class="logo" id="logoRefresh" title="Refresh Page">
                 <div class="header-controls">
                     <!-- Language Switcher -->
                     <div class="language-switcher">
@@ -36,7 +36,7 @@
                         <button id="langUa" class="lang-btn" data-lang="ua">UA</button>
                     </div>
                     <div id="walletInfo" class="wallet-info hidden">
-                        <img src="/Activation-Bitcoin-/images/wallet_icon.png" alt="Wallet" class="wallet-icon">
+                        <img src="/images/wallet_icon.png" alt="Wallet" class="wallet-icon">
                         <span id="walletAddress" class="wallet-address"></span>
                         <button id="disconnectBtn" class="disconnect-btn" data-i18n="disconnect">Disconnect</button>
                     </div>
@@ -47,7 +47,7 @@
                 <div id="connectSection" class="connect-section">
                     <h1 class="title" data-i18n="connect_title">Activate Your Bitcoin Power! 🚀</h1>
                     <button id="connectWalletBtn" class="connect-wallet-btn">
-                        <img src="/Activation-Bitcoin-/images/btc_icon.png" alt="BTC" class="btn-icon">
+                        <img src="/images/btc_icon.png" alt="BTC" class="btn-icon">
                         <span data-i18n="connect_wallet">Connect OP_NET Wallet</span>
                     </button>
                 </div>
@@ -55,9 +55,9 @@
                 <div id="activationSection" class="activation-section hidden">
                     <div class="activation-container">
                         <button id="activateBtn" class="activate-btn pulse">
-                            <img src="/Activation-Bitcoin-/images/flame_icon.png" alt="Flame" class="flame-icon">
+                            <img src="/images/flame_icon.png" alt="Flame" class="flame-icon">
                             <span data-i18n="activate_button">ACTIVATE MY BITCOIN</span>
-                            <img src="/Activation-Bitcoin-/images/flame_icon.png" alt="Flame" class="flame-icon">
+                            <img src="/images/flame_icon.png" alt="Flame" class="flame-icon">
                         </button>
                         <div id="activationFeedback" class="activation-feedback hidden"></div>
                     </div>
@@ -114,7 +114,7 @@
                             </svg>
                         </a>
                         <a href="https://opnet.org/" target="_blank" class="social-link" title="OP.NET Official Website">
-                            <img src="/Activation-Bitcoin-/opnet-icon.svg" alt="OP.NET" width="20" height="20">
+                            <img src="/opnet-icon.svg" alt="OP.NET" width="20" height="20">
                         </a>
                         <a href="https://discord.com/invite/opnet" target="_blank" class="social-link" title="Join OP_NET Discord">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -138,11 +138,6 @@
     <audio id="activateSound" src="/sounds/activate.mp3" preload="auto"></audio>
     <audio id="connectSound" src="/sounds/connect.mp3" preload="auto"></audio>
     <audio id="errorSound" src="/sounds/error.mp3" preload="auto"></audio>
-
-    <!-- OP_NET Contract Integration -->
-    <script src="opnet-contract.js"></script>
-    <script src="simple-contract.js"></script>
-    <script src="contract-integration.js"></script>
 
 </body>
 </html>

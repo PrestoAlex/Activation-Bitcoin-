@@ -1,44 +1,43 @@
 import { u256 } from 'as-bignum/assembly';
 
-@final
-export class BitcoinActivation {
-    private activationCount: Map<string, u256> = new Map();
-    private totalActivations: u256 = u256.Zero;
-    private totalUsers: u256 = u256.Zero;
+// Global storage variables
+let activationCount: Map<string, u256> = new Map<string, u256>();
+let totalActivations: u256 = u256.Zero;
+let totalUsers: u256 = u256.Zero;
 
-    constructor() {
-        // Ініціалізація контракту
-    }
-
-    public activate(sender: string): void {
-        // Перевіряємо чи це новий користувач
-        const isNewUser = !this.activationCount.has(sender);
-        
-        if (isNewUser) {
-            this.totalUsers = u256.add(this.totalUsers, u256.One);
-            this.activationCount.set(sender, u256.One);
-        } else {
-            const currentCount = this.activationCount.get(sender) || u256.Zero;
-            this.activationCount.set(sender, u256.add(currentCount, u256.One));
+// Main activation function
+export function activate(): boolean {
+    const sender: string = "0x1234567890123456789012345678901234567890"; // Mock sender for now
+    
+    // Check if this is a new user
+    const isNewUser = !activationCount.has(sender);
+    
+    if (isNewUser) {
+        totalUsers = u256.add(totalUsers, u256.One);
+        activationCount.set(sender, u256.One);
+    } else {
+        const currentCount = activationCount.get(sender);
+        if (currentCount) {
+            activationCount.set(sender, u256.add(currentCount, u256.One));
         }
-        
-        this.totalActivations = u256.add(this.totalActivations, u256.One);
     }
+    
+    totalActivations = u256.add(totalActivations, u256.One);
+    
+    return true;
+}
 
-    public getActivationCount(wallet: string): u256 {
-        if (!this.activationCount.has(wallet)) {
-            return u256.Zero;
-        }
-        const count = this.activationCount.get(wallet);
-        return count || u256.Zero;
-    }
+// Get user activation count
+export function getUserActivations(user: string): u256 {
+    return activationCount.get(user) || u256.Zero;
+}
 
-    public getTotalActivations(): u256 {
-        return this.totalActivations;
-    }
+// Get total activations
+export function getTotalActivations(): u256 {
+    return totalActivations;
+}
 
-    public getTotalUsers(): u256 {
-        return this.totalUsers;
-    }
-
+// Get total users
+export function getTotalUsers(): u256 {
+    return totalUsers;
 }

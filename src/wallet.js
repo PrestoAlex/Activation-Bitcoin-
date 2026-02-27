@@ -7,7 +7,7 @@ export class WalletManager {
 
     async checkConnection() {
         if (typeof window.opnet === 'undefined') {
-            console.warn('OP_NET Wallet not detected');
+            console.log('OP_NET Wallet not detected');
             return false;
         }
 

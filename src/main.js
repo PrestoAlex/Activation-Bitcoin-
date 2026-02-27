@@ -150,11 +150,11 @@ class App {
         try {
             activateBtn.disabled = true;
             activateBtn.style.opacity = '0.6';
-            activateBtn.textContent = 'Підписання транзакції...';
+            activateBtn.textContent = 'Signing transaction...';
 
             const address = this.walletManager.getAddress();
             if (!address) {
-                throw new Error('Гаманець не підключено');
+                throw new Error('Wallet not connected');
             }
 
             console.log('🚀 Початок активації Bitcoin...');
@@ -178,13 +178,23 @@ class App {
             console.error('❌ Помилка активації:', error);
             this.soundManager.playError();
             
-            let errorMsg = 'Помилка активації. ';
-            if (error.message.includes('User rejected')) {
-                errorMsg += 'Ви відхилили підпис транзакції.';
-            } else if (error.message.includes('Wallet not connected')) {
-                errorMsg += 'Гаманець не підключено.';
+            let errorMsg = 'Activation failed. ';
+            const errMessage = String(error?.message || '');
+            const errCode = error?.code;
+
+            if (
+                errCode === 4001 ||
+                errMessage.includes('User rejected') ||
+                errMessage.includes('rejected the request') ||
+                errMessage.includes('code: 4001')
+            ) {
+                errorMsg += 'You rejected the transaction signature request.';
+            } else if (errMessage.includes('Wallet not connected')) {
+                errorMsg += 'Wallet not connected.';
+            } else if (errMessage.includes('Funding transaction not created')) {
+                errorMsg += 'The wallet did not create a funding transaction in time. Please confirm the wallet prompt faster and try again.';
             } else {
-                errorMsg += error.message || 'Спробуйте ще раз.';
+                errorMsg += errMessage || 'Please try again.';
             }
             
             this.uiManager.showError(errorMsg);
