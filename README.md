@@ -80,7 +80,7 @@ Key design decisions:
 
 ## Deployment
 
-See the full deployment guide: [`docs/OPNET_DEPLOYMENT_GUIDE.md`](../docs/OPNET_DEPLOYMENT_GUIDE.md)
+See the full deployment guide: [`docs/OPNET_DEPLOYMENT_GUIDE.md`](docs/OPNET_DEPLOYMENT_GUIDE.md)
 
 ### Quick deploy:
 
@@ -139,8 +139,8 @@ Deploy `dist/` to any static host (Vercel, Netlify, GitHub Pages, etc.).
 
 | Document | Language | Description |
 |----------|----------|-------------|
-| [`docs/OPNET_DEPLOYMENT_GUIDE.md`](../docs/OPNET_DEPLOYMENT_GUIDE.md) | EN | Full contract deployment guide |
-| [`docs/OPNET_DEPLOYMENT_GUIDE_UA.md`](../docs/OPNET_DEPLOYMENT_GUIDE_UA.md) | UA | Повна інструкція деплою контракту |
+| [`docs/OPNET_DEPLOYMENT_GUIDE.md`](docs/OPNET_DEPLOYMENT_GUIDE.md) | EN | Full contract deployment guide |
+| [`docs/OPNET_DEPLOYMENT_GUIDE_UA.md`](docs/OPNET_DEPLOYMENT_GUIDE_UA.md) | UA | Повна інструкція деплою контракту |
 
 ## Links
 
